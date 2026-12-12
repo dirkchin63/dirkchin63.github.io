@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "spoken-en-us",
+  "version": "v1",
+  "audioLanguage": "en-US",
+  "intervalSeconds": 1,
+  "sourceDescription": "US English digit pronunciations from Wikimedia Commons, released into the public domain. Converted to mono PCM with trimmed silence and adjusted levels. A/B/C use the existing HKIME cue recordings.",
+  "assets": [
+    {
+      "symbol": "0",
+      "path": "assets/audio/spoken-en-us-v1/digit-0.wav",
+      "sha256": "f7cbeaa5fe003dea7e5e58b952c93a96419ff2f984cf18fa9998122392ee1342",
+      "frames": 16161,
+      "seconds": 0.673375,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Zero.ogg",
+      "sourceSha1": "9d67d99e1343b12befe2812c156568853abfdb3c"
+    },
+    {
+      "symbol": "1",
+      "path": "assets/audio/spoken-en-us-v1/digit-1.wav",
+      "sha256": "ee65633382ea06bbbb90247af7122a5007fa9e4cd8d6762f43f7accf71a10b0d",
+      "frames": 12720,
+      "seconds": 0.53,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-One.ogg",
+      "sourceSha1": "88feb82ed677cdac188c3cf6bd35be63c1c3039a"
+    },
+    {
+      "symbol": "2",
+      "path": "assets/audio/spoken-en-us-v1/digit-2.wav",
+      "sha256": "62d57a05a98b32996d5f2e4e153c30b1fe148e73f72af3c6731ffb3beae8e79d",
+      "frames": 16440,
+      "seconds": 0.685,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Two.ogg",
+      "sourceSha1": "b9cc7f16075a5cd1a9cd80a240aaf5ee56de429c"
+    },
+    {
+      "symbol": "3",
+      "path": "assets/audio/spoken-en-us-v1/digit-3.wav",
+      "sha256": "3e3eea78ccdfe64c0270d2e11c8ac716bc7ce9277309e9c9e059a0f79bea8549",
+      "frames": 20880,
+      "seconds": 0.87,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Three.ogg",
+      "sourceSha1": "532fed06c8806f035542583379be610a53539d58"
+    },
+    {
+      "symbol": "4",
+      "path": "assets/audio/spoken-en-us-v1/digit-4.wav",
+      "sha256": "d666588d28ae272c9e18b6a15a7905bd3bac7f7fb3e2dafe89ef91a5535c6dd6",
+      "frames": 18901,
+      "seconds": 0.7875416666666667,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Four.ogg",
+      "sourceSha1": "11460ac8e3a40356c7d9acbb22a8e8588ba62bf8"
+    },
+    {
+      "symbol": "5",
+      "path": "assets/audio/spoken-en-us-v1/digit-5.wav",
+      "sha256": "9a251e83143a9115e242f93940364db673a2a41aa17ee9a955dc968ecc301a77",
+      "frames": 20280,
+      "seconds": 0.845,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Five.ogg",
+      "sourceSha1": "1363f2fbfc2d05554a09c2ff29157e092c8057f8"
+    },
+    {
+      "symbol": "6",
+      "path": "assets/audio/spoken-en-us-v1/digit-6.wav",
+      "sha256": "8e3d4531ae539e422dcbb6e67aee2097d2c26b973e0d744e7686dd5333badd0c",
+      "frames": 18360,
+      "seconds": 0.765,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Six.ogg",
+      "sourceSha1": "d20d5685c2a7f35d9ffb421eda5add1163af730c"
+    },
+    {
+      "symbol": "7",
+      "path": "assets/audio/spoken-en-us-v1/digit-7.wav",
+      "sha256": "3b36bdef366b6b55c21d89468007f695d4ef29a87a240a489020c34bcbc21084",
+      "frames": 20040,
+      "seconds": 0.835,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Seven.ogg",
+      "sourceSha1": "5617e0918e446e26f7e46bbea6b7335358b0aae0"
+    },
+    {
+      "symbol": "8",
+      "path": "assets/audio/spoken-en-us-v1/digit-8.wav",
+      "sha256": "53b2dde97a6f2c5b0812fd70e3ed35ae2a125e7fd71616f4ef002a095bee35d8",
+      "frames": 14280,
+      "seconds": 0.595,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Eight.ogg",
+      "sourceSha1": "87c163024378c66c016c0fa5656e03d6d11cae9a"
+    },
+    {
+      "symbol": "9",
+      "path": "assets/audio/spoken-en-us-v1/digit-9.wav",
+      "sha256": "da615c1b7a57809a5598bb4ada0808a8b903a041f1b4712c9c9a179a29171654",
+      "frames": 17640,
+      "seconds": 0.735,
+      "source": "https://commons.wikimedia.org/wiki/File:En-us-Nine.ogg",
+      "sourceSha1": "4471552c73fb71d7ace69a6b5c8a67966b47bda8"
+    },
+    {
+      "symbol": "A",
+      "path": "assets/audio/spoken-en-us-v1/cue-A.wav",
+      "sha256": "aaf2d1fd9b1613c09e13d003f29807aac555c3553a7b129aefc77a1052ba7932",
+      "frames": 12550,
+      "seconds": 0.784375,
+      "source": "macOS say Samantha, 180 words/minute; cue only, trimmed silence"
+    },
+    {
+      "symbol": "B",
+      "path": "assets/audio/spoken-en-us-v1/cue-B.wav",
+      "sha256": "dffd4c114aacbb17d4ef31b4c511502ba7be7aa3725577c326282e6e1605d7e3",
+      "frames": 12605,
+      "seconds": 0.7878125,
+      "source": "macOS say Samantha, 180 words/minute; cue only, trimmed silence"
+    },
+    {
+      "symbol": "C",
+      "path": "assets/audio/spoken-en-us-v1/cue-C.wav",
+      "sha256": "1138bbad317eb6b51ee6c80bf9044a7c0505d5e66d6ed0448ced6aff83a4fac1",
+      "frames": 13572,
+      "seconds": 0.84825,
+      "source": "macOS say Samantha, 180 words/minute; cue only, trimmed silence"
+    }
+  ]
+}

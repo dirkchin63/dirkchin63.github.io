@@ -10,8 +10,8 @@
     "count": 5000
   },
   "audio": {
-    "url": "/assets/audio/spoken-drive-2026-11-01/manifest.json",
-    "sha256": "573abc24399d68d4bc0bd1f7546306e448762849edc450f56bfb68a492184a21"
+    "url": "/assets/audio/spoken-en-us-v1/manifest.json",
+    "sha256": "380e471398f1b22a4fb049cc67cba489b9293585b612067b47b68f7aa855becf"
   },
   "demo": {
     "url": "/demo-content.json",
