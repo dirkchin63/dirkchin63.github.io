@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f4">
+<meta name="description" content="HKIME 抽象圖形生成器。用兩萬張練習圖的外形和紋理重新配對，可下載單張 PNG、五圖一行的練習圖表或 ZIP 圖集。">
+<meta name="robots" content="noindex,nofollow"><title>抽象圖形生成器 · 原圖重組 D · HKIME</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2306675b'/%3E%3Cpath d='M8 20Q20-3 32 20Q20 43 8 20ZM8 20Q20 6 32 20Q20 34 8 20ZM8 20H32' fill='none' stroke='%23fbfff9' stroke-width='2'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;--bg:#f5f7f5;--paper:#fff;--ink:#172d2c;--muted:#5e706d;--line:#dae2df;--green:#066c5b;--soft:#e2f3ed;--shadow:0 2px 4px #1d392b04}
+*{box-sizing:border-box}
+html{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p{margin:0}body{padding-bottom:max(36px,env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit;border:0;min-width:0;padding:0;background:none}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #309983;outline-offset:3px}
+button:disabled{cursor:default;opacity:.48}
+button svg,i svg{display:block;width:19px;height:19px;flex:none}
+[hidden]{display:none!important}.wrap{width:min(92%,1320px);margin:auto}
+header{background:white;border-bottom:1px solid #e5eae7}
+.nav,.brand,nav,.intro,.work,.lab,.step,.amount,.toggle,.tools,.tail,.head,.stage,.dialogActions,.actions,h2,.input,.plain,.seedInput,.toggle span{display:flex;align-items:center}
+.nav{height:70px;justify-content:space-between}
+.brand{font:800 22px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:1px;gap:8px;color:#143e39}
+.brand svg{height:37px;width:37px;color:var(--green)}
+nav{gap:21px;font-size:14px}.divider{width:1px;height:19px;background:var(--line)}
+.plain{height:40px}.plain:hover,button.close:hover,.smallIcon:hover,.input button:hover{color:var(--green)}
+.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;font-weight:600;font-size:13px;line-height:23px;padding:0 9px;background:var(--soft);color:#0b6d5a;letter-spacing:.1px;white-space:nowrap}
+nav .badge{min-width:24px;padding:0 6px}
+.intro{position:relative;justify-content:space-between;min-height:152px;padding:29px 2px 30px;gap:12px}
+h1{font-size:clamp(29px,2.55vw,38px);font-weight:730;letter-spacing:.045em;line-height:1.38}.intro p{font-size:15px;line-height:1.65;margin-top:6px;color:var(--muted);letter-spacing:.025em}
+#wave{width:clamp(245px,29vw,389px);height:auto;margin-right:4px;overflow:visible;color:var(--green)}
+.work{align-items:flex-start;gap:clamp(22px,2.35vw,36px)}
+.panel{position:sticky;top:20px;padding:24px;flex:0 0 clamp(258px,22vw,289px);border:1px solid #e0e7e3;background:white;box-shadow:var(--shadow);border-radius:18px}
+h2{gap:10px;font-size:19px;line-height:1.4;font-weight:650;letter-spacing:.02em}
+.panel h2{padding-bottom:20px;border-bottom:1px solid #e6ebe8;font-size:18px}
+.panel h2 svg{width:21px;height:21px;color:var(--green)}.fields{margin-top:21px;display:grid;gap:23px}
+.field{display:grid;gap:9px;min-width:0}
+label{font-weight:600;font-size:14px;line-height:1.5;letter-spacing:.025em}
+.lab{gap:6px}.lab span{margin-left:auto;font-size:12px;color:var(--muted)}
+.input,.step,.btn{border-radius:10px;border:1px solid #d6dedb;background:white;min-height:44px}
+.input{justify-content:flex-start;width:100%;padding:0 12px;font-size:14px;gap:10px;font-weight:500}.input i{margin-left:auto}
+#swatch{display:flex;align-items:center;justify-content:center;color:var(--green)}#swatch img{width:26px;height:26px;border-radius:5px}
+.step{justify-content:space-between}.step button,.input button,.close,.smallIcon{height:40px;width:40px;color:#405955;border-radius:8px;flex:none}
+.step button:not(:disabled):hover,.close:hover,.input button:hover{background:#f1f6f3}
+.amount{gap:5px;font-size:14px}.amount input{width:34px;font:600 16px/1.5 Arial;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.amount input::-webkit-inner-spin-button,.amount input::-webkit-outer-spin-button{appearance:none;margin:0}
+#presets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#presets button{border-radius:7px;height:32px;background:#f3f6f4;color:#526460;border:1px solid transparent;font-size:13px;font-variant-numeric:tabular-nums}
+#presets button[aria-pressed=true],#presets button:hover{background:var(--soft);color:var(--green);border-color:#8ec5b4;font-weight:650}
+.smallIcon{width:19px;height:19px;color:#84928e}.smallIcon svg{width:15px;height:15px}
+.seedInput{padding-right:2px;gap:0}.seedInput input{width:100%;font-size:15px;height:36px}.seedInput input:focus{outline:0}.seedInput:focus-within,.step:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #c1e2d8}
+input::placeholder{font-size:14px;color:#788883}
+.toggle{justify-content:space-between;position:relative;cursor:pointer}
+.toggle input{position:absolute;right:0;opacity:0;width:39px;height:25px}
+.toggle span{width:40px;height:23px;background:#a2b1ae;transition:.2s;border-radius:18px;padding:3px}
+.toggle span::before{content:'';width:17px;height:17px;background:white;box-shadow:0 1px 2px #22342b20;border-radius:50%;transition:.2s}
+.toggle input:checked+span{background:var(--green)}.toggle input:checked+span:before{transform:translateX(17px)}
+.toggle input:focus-visible+span{outline:3px solid #309983;outline-offset:3px}
+.primary{background:var(--green);color:white;height:48px;letter-spacing:.03em;border-radius:11px;font-size:16px;gap:11px;font-weight:600}
+.primary:hover{background:#005548}.primary:active,.btn:active{transform:translateY(1px)}
+.results{flex:auto;min-width:0}
+.tools,.tail,.head{justify-content:space-between}.tools{gap:14px;min-height:42px;margin:0 0 16px}.actions,.dialogActions{gap:10px}
+.btn{font-size:14px;gap:7px;white-space:nowrap;padding:0 15px;min-height:40px;box-shadow:var(--shadow);border-radius:9px}
+.btn:hover,.input:hover{border-color:#9bb9ae;color:#075f52;background:#fcfffd}
+.btn.dark{color:white;background:#183b36;border-color:#183b36}.btn.dark:hover{background:#0b554b;border-color:#0b554b}
+.icononly{width:40px;padding:0}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1vw,16px)}
+.tile{position:relative;aspect-ratio:1/1;background:white;border:1px solid #e1e6e3;border-radius:14px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.tile:hover,.tile:focus-within{border-color:#aacaBF;box-shadow:0 3px 10px #253e3210}
+.target{position:absolute;inset:0;border-radius:inherit;width:100%;height:100%}
+.target img{display:block;width:87%;aspect-ratio:1;object-fit:contain;transform:translateY(3%);user-select:none}
+.idx{position:absolute;top:13px;left:14px;font:500 13px/16px ui-monospace,SFMono-Regular,Menlo,monospace;color:#627873;pointer-events:none}
+.heart{position:absolute;right:4px;top:4px;width:35px;height:35px;border-radius:50%;color:#899b96}
+.heart svg{width:17px;height:17px}.heart:hover{background:#e8f5ef;color:var(--green)}
+[aria-pressed=true].heart,#like[aria-pressed=true]{color:#087561}
+[aria-pressed=true].heart svg,#like[aria-pressed=true] svg{fill:currentColor}
+.tail{font-size:13px;color:var(--muted);margin:12px 0 0;gap:10px;min-height:40px}
+#status button{font-variant-numeric:tabular-nums;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.tail .plain{white-space:nowrap;font-size:13px}
+.grid.busy{pointer-events:none;opacity:.54}
+dialog{width:min(94vw,560px);max-width:none;max-height:90vh;max-height:90dvh;border:1px solid #e3e9e6;color:var(--ink);border-radius:20px;padding:22px 24px 24px;box-shadow:0 20px 80px #152a2933;overscroll-behavior:contain}
+dialog::backdrop{background:#0e211f66;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}.head{margin-bottom:16px}.head .close{margin-right:-8px}
+.stage{justify-content:space-between;gap:6px}.stage img{width:min(75%,42vh,340px);height:auto}.dialogActions{justify-content:flex-end;padding-top:20px;margin-top:16px;border-top:1px solid #e1e9e6}
+#like{margin-right:auto}#savedDialog,#textureDialog{width:min(94vw,760px)}#patterns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#patterns button{flex-direction:column;gap:6px;color:#2a4640;padding:10px 3px;border:1px solid #e0e7e2;border-radius:11px;font-size:14px}
+#patterns button[aria-pressed=true],#patterns button:hover{border-color:#2d8b75;background:#eefaf6}
+#patterns button:first-child{grid-column:1/-1;flex-direction:row}#patterns img{width:64px;max-width:100%;border-radius:7px;mix-blend-mode:multiply}
+.tips h3,#empty h3{margin:20px 0 5px;font-size:16px}.tips p,#empty p{font-size:14px;color:var(--muted);line-height:1.75}
+.note{border-top:1px solid #e1e9e6;margin-top:18px;padding-top:16px}
+#empty{text-align:center;margin:52px 0 65px}
+#empty svg{width:42px;color:var(--green)}#empty h3{font-size:18px}
+#toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#163d36;color:white;font-size:14px;padding:13px 20px;line-height:1.5;box-shadow:0 5px 30px #001c1722;border-radius:12px;width:max-content;max-width:92vw;z-index:50;pointer-events:none}
+#paper{display:none}
+@media(max-width:1080px){
+ .wrap{width:94%}.work{gap:20px}.panel{padding:19px;flex-basis:234px}.grid{gap:9px}.idx{left:9px;top:8px;font-size:12px}.heart{top:0;right:0;width:32px;height:32px}.heart svg{width:16px;height:16px}.intro{min-height:129px;padding:23px 0}.fields{gap:19px}
+}
+@media(max-width:920px){
+ .wrap{width:92%}.work{display:block}.panel{position:static;padding:18px}.fields{display:grid;align-items:end;grid-template-columns:1.3fr 1fr .86fr .9fr;gap:12px;margin:0}.panel h2,#presets,.qty .lab span{display:none}
+ .panel .primary{height:44px;font-size:15px}.tools{margin-top:25px;position:relative}
+ .toggle{position:absolute;right:calc(4% + 19px);margin-bottom:59px;gap:9px;font-size:13px}
+ .toggle span{width:34px;height:20px}.toggle span:before{width:14px;height:14px}.toggle input:checked+span:before{transform:translateX(14px)}
+ .fields{position:relative;padding-top:3px}.toggle{right:0;margin-bottom:55px}.toggle input{height:20px}.lab,.field>label{line-height:21px}
+ .grid{gap:10px}.idx{top:10px;left:10px}.heart{width:35px;height:35px}
+}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 36px)}.brand{font-size:19px;gap:6px}.brand svg{width:31px;height:31px}.nav{height:58px}nav{gap:12px;font-size:13px}#help span{display:none}#help{width:30px}
+ .intro{padding:24px 0 18px;min-height:0;display:block}h1{font-size:26px;letter-spacing:.03em}.intro p{font-size:13px;letter-spacing:0;margin-top:5px}
+ #wave{position:absolute;top:16px;right:0;width:min(32%,145px);height:47px;margin:0}
+ .panel{padding:15px;border-radius:15px}.fields{padding:0;grid-template-columns:1.08fr 1fr;gap:12px}.field{gap:6px}.field label{font-size:13px}
+ .input,.step{min-height:42px}.input{gap:7px;padding:0 8px}.input i svg{width:16px}
+ .toggle{position:relative;right:auto;margin:0;grid-column:2;grid-row:2;height:42px;justify-content:flex-end;align-self:end}
+ .seed{grid-column:1;grid-row:2}.seedInput{padding-right:0}.panel .primary{grid-column:1/-1;height:43px}
+ .seedInput input{font-size:16px}.seedInput button{width:32px}.tools{margin:20px 0 12px;gap:6px}.tools h2{font-size:17px;gap:6px}.tools .badge{padding:0 6px;font-size:12px;line-height:21px}
+ .actions{gap:6px}.actions .btn{min-height:36px;padding:0 9px;gap:5px;font-size:13px}.actions .btn svg{width:16px}.actions .icononly{padding:0;width:36px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{border-radius:11px}.idx{font-size:11px;left:9px;top:8px}.heart{width:32px;height:32px}
+ .target img{width:85%;transform:translateY(6%)}
+ dialog{border-radius:16px;padding:14px 16px 18px}
+ #patterns{gap:6px}#patterns button{font-size:13px;gap:3px;padding:7px 2px}#patterns img{width:52px}
+ .dialogActions{gap:7px}.dialogActions .btn:not(.icononly){padding:0 9px;font-size:13px}.head{margin-bottom:12px}.stage img{width:calc(100% - 92px)}
+}
+@media(max-width:465px){
+ .tools .btn:not(.icononly) svg{display:none}.tools h2{font-size:16px}.step button{width:32px}.amount{gap:2px}.amount input{width:32px}.actions .btn{padding:0 8px}
+ #texture{font-size:13px}.seed .lab{gap:4px}
+}
+@media(max-width:375px){
+ .wrap{width:calc(100% - 24px)}.panel{padding:11px}.fields{gap:10px}.grid{gap:6px}
+ .tools .badge,#wave{display:none}.actions{gap:4px}.actions .btn{padding:0 6px;font-size:12px}
+ .brand{font-size:17px}.input{gap:4px}#texture{padding:0 6px}.input i{margin-left:auto}
+ .heart{height:28px;width:28px}.heart svg{width:14px}.idx{left:7px;top:6px;font-size:10px}
+ #patterns{grid-template-columns:repeat(3,minmax(0,1fr))}.dialogActions{gap:4px}.dialogActions .btn:not(.icononly){padding:0 7px}
+}
+@media(max-width:325px){.fields{grid-template-columns:1fr}.toggle,.seed{grid-column:1;grid-row:auto}.toggle{justify-content:space-between;height:25px}.tools{flex-wrap:wrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ body{background:white;padding:0}body>*{display:none!important}#paper{display:block!important}
+ #paper section{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4mm;break-after:page}
+ #paper section:last-child{break-after:auto}#paper figure{margin:0;text-align:center;break-inside:avoid;font:10pt/1.2 Arial}#paper img{width:100%;aspect-ratio:1;display:block}
+}
+
+#resetPreview{color:#176956;text-decoration:underline;text-underline-offset:4px;padding:5px 0;font-size:14px}
+#sources{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;color:var(--green);font-size:14px}
+#sources summary{cursor:pointer;font-weight:600}
+.sources{display:flex;justify-content:center;gap:18px;margin-top:8px}
+.sources figure{width:min(42%,162px);margin:0;text-align:center;font-size:13px}
+.sources img{width:100%;display:block}
+#more{width:100%;grid-column:1/-1;min-height:40px}
+@media(max-width:840px){#more{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><g transform="rotate(-32 22 22)" stroke="currentColor" stroke-width="2.45"><rect x="4" y="5" width="36" height="34" rx="17"/><ellipse cx="22" cy="22" rx="12.5" ry="17"/><ellipse cx="22" cy="22" rx="6.2" ry="17"/><path d="M22 5v34"/></g></svg>HKIME</div>
+ <nav aria-label="頁面工具"><button id="help" class="plain" data-icon="help" aria-label="使用說明"><span>使用說明</span></button><div class="divider"></div><button id="library" class="plain" data-icon="heart">我的收藏 <span id="savedTotal" class="badge">0</span></button></nav>
+</div></header>
+<main class="wrap">
+ <section class="intro">
+  <div><h1>抽象圖形生成器</h1><p><span class="badge">原圖重組 D</span>　<button id="resetPreview">重看首批 25 張</button></p></div>
+  <svg id="wave" aria-hidden="true" viewBox="0 0 388 96" fill="none"></svg>
+ </section>
+ <div class="work">
+  <aside class="panel">
+   <h2 data-icon="tune">生成設定</h2>
+   <div class="fields">
+    <div class="field type"><label for="texture">紋理類型</label><button id="texture" class="input" aria-haspopup="dialog"><span id="swatch"></span><span id="textureName">混合紋理</span><i data-icon="chev"></i></button></div>
+    <div class="field qty"><div class="lab"><label for="quantity">生成數量</label><span>圖表每行 5 張</span></div>
+     <div class="step"><button id="minus" aria-label="減少五張" data-icon="minus"></button><div class="amount"><input id="quantity" type="number" min="5" max="100" step="5" value="25" inputmode="numeric" aria-label="生成數量（5 至 100，5 的倍數）"><span>張</span></div><button id="plus" aria-label="增加五張" data-icon="plus"></button></div>
+     <div id="presets" aria-label="常用數量"><button>5</button><button>10</button><button>15</button><button>25</button><button>50</button></div>
+    </div>
+    <div class="field seed"><div class="lab"><label for="seed">隨機種子</label><button id="seedHelp" class="smallIcon" data-icon="info" aria-label="種子的用途"></button></div>
+     <div class="input seedInput"><input type="text" id="seed" autocomplete="off" maxlength="9" placeholder="自動產生" inputmode="numeric" aria-label="隨機種子，留空自動產生"><button id="dice" title="隨機填入種子" data-icon="dice" aria-label="隨機填入種子"></button></div>
+    </div>
+    <label class="toggle" for="numbered">顯示編號<input type="checkbox" id="numbered" role="switch" checked><span></span></label>
+    <button class="primary" id="generate" data-icon="shuffle">重新打亂</button><button class="btn" id="more" disabled>下一批</button>
+   </div>
+  </aside>
+  <section class="results" aria-labelledby="resultTitle">
+    <div class="tools"><h2 id="resultTitle">圖形預覽 <span class="badge" id="count">25 張</span></h2>
+     <div class="actions">
+      <button id="share" class="btn icononly" data-icon="link" title="複製這組圖的連結" aria-label="複製這組圖的連結"></button>
+      <button id="sheet" class="btn" data-icon="photo">下載圖表</button>
+      <button id="archive" class="btn dark" data-icon="down">打包下載</button>
+     </div>
+    </div>
+    <div id="grid" class="grid" aria-live="off" aria-label="生成圖形"></div>
+    <div class="tail"><span id="status" role="status"></span><button id="print" class="plain" data-icon="printer">列印圖表</button></div>
+  </section>
+ </div>
+</main>
+<dialog id="textureDialog" aria-labelledby="textureTitle"><div class="head"><h2 id="textureTitle">選擇紋理</h2><button class="close" aria-label="關閉" data-icon="close"></button></div><div id="patterns"></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="head"><h2 id="helpTitle">使用說明</h2><button class="close" aria-label="關閉" data-icon="close"></button></div>
+ <div class="tips"><h3>兩萬張原圖重新配對</h3><p>每張保留一幅練習圖的外形，配上另一幅不同類型的原圖紋理。原圖沒有獨立底紋，覆蓋不足的位置會以同一張圖的紋理延伸或拉伸。放大後可對照兩張來源圖。</p>
+ <h3>分批查看</h3><p>「重新打亂」會按種子重新配對。選混合紋理時，每輪兩萬張，各外形和各紋理來源各用一次。按「下一批」會順序取下一組。指定一款紋理時每輪有 1,250 張。個別換圖只保證本批不重複。</p>
+ <h3>重現和分享</h3><p>種子留空時，每次都會有新圖。輸入同一種子、紋理和數量，可以重現這一組圖。按預覽下方的種子即可填回設定。用連結按鈕分享本組，包含個別換過的圖。</p>
+ <h3>挑選圖形</h3><p>按圖放大、儲存單張 PNG 或換掉其中一張。按心形可收藏，收藏只儲存在這個瀏覽器。鍵盤可用左右方向鍵翻圖，Esc 關閉。</p>
+ <h3>下載及列印</h3><p>「下載圖表」將所有圖片每行五張排成一張 PNG。「打包下載」提供獨立的 300 × 300 PNG 圖檔。「顯示編號」只影響預覽、圖表與列印。圖表也可透過列印功能儲存成 PDF。</p>
+ <p class="note">HKIME · 原圖重組 D　須連線讀取本站原有練習圖，重組在你的裝置上完成。</p></div>
+</dialog>
+<dialog id="savedDialog" aria-labelledby="savedTitle"><div class="head"><h2 id="savedTitle">我的收藏</h2><button class="close" aria-label="關閉" data-icon="close"></button></div><div id="shelf" class="grid"></div><div id="empty"><span data-icon="heart"></span><h3>還未收藏圖形</h3><p>按圖形上的心形，就可以在這裡找到它。</p></div><div class="dialogActions"><button class="btn" data-icon="photo" id="savedSheet">下載圖表</button><button class="btn dark" data-icon="down" id="savedZip">打包收藏</button></div></dialog>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="head"><h2 id="viewTitle"></h2><button class="close" aria-label="關閉" data-icon="close"></button></div><div class="stage">
+ <button class="btn icononly" id="prev" data-icon="left" aria-label="上一張"></button><img id="large" alt="放大的圖形"><button class="btn icononly" id="next" data-icon="right" aria-label="下一張"></button>
+</div><details id="sources"><summary>對照兩張來源圖</summary>
+ <div class="sources"><figure><img id="shapePic" alt="原外形"><figcaption>外形 · <span id="shapeId"></span></figcaption></figure>
+ <figure><img id="patternPic" alt="原紋理"><figcaption>紋理 · <span id="patternId"></span></figcaption></figure></div>
+ </details><div class="dialogActions"><button id="like" class="btn icononly" aria-label="加入收藏" data-icon="heart"></button><button id="swap" class="btn" data-icon="swap">換一張</button><button id="one" class="btn dark" data-icon="down">下載 PNG</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="paper"></div>
+<script id="art">// HKIME browser drawing engine. All lengths are expressed in 300 px source coordinates.
+const FAMILIES=['交錯網紋','墨脈','岩層紋','年輪','斑駁石面','水流紋','波紋','碎片','等高線','粗砂','細點印刷','織紋','纖維','蜂巢裂紋','雕刻紋','雲霧'];
+const TAU=Math.PI*2, W=300, NN=W*W;
+function rng(seed) {
+ let s=seed|0;
+ const r=()=>{s=(s+0x6d2b79f5)|0;let a=Math.imul(s^(s>>>15),1|s);a^=a+Math.imul(a^(a>>>7),61|a);return ((a^(a>>>14))>>>0)/4294967296};
+ r.u=(a,b)=>a+(b-a)*r();
+ r.n=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(TAU*r());
+ r.mix=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ return r;
+}
+const FAM='52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e52c8d4a6093f7b1e';
+const GROUPS=FAMILIES.map(()=>[]);
+for(let i=0;i<FAM.length;i++)GROUPS[parseInt(FAM[i],16)].push(i);
+function imagePath(i){
+ if(!Number.isInteger(i)||i<0||i>=20000)throw Error('Missing image');
+ return 'assets/banks/abstracts-original-2026-11-04/images/'+String(Math.floor(i/1000)).padStart(2,'0')+'/HKIME-AI-'+String(i+1).padStart(5,'0')+'.webp';
+}
+// A derangement of the full bank. Draw each family once per mixed round.
+// An offset exceeding a whole family keeps each silhouette and texture distinct.
+function plan(seed,count,kind){
+ const r=rng(seed),a=r.mix(GROUPS.map(g=>r.mix(g.slice()))).flat(),offset=1250+Math.floor(r()*17501);
+ const groups=FAMILIES.map(()=>[]),out=[];
+ for(let i=0;i<a.length;i++){
+  const s=a[i],p=a[(i+offset)%a.length],k=parseInt(FAM[p],16);
+  groups[k].push({s,p,k});
+ }
+ for(const group of groups)r.mix(group);
+ 
+ while(out.length<a.length)for(const k of r.mix(FAMILIES.map((_,i)=>i)))out.push(groups[k].pop());
+ // Keep the first display batch stable. Mix the rest across all families,
+ // retaining one use per silhouette and one use per pattern.
+ for(let i=out.length-1;i>25;i--){
+  const u=out[i];
+  for(let n=0;n<20;n++){
+   const v=out[25+Math.floor(r()*(i-24))];
+   if(FAM[u.s]===FAM[v.p]||FAM[v.s]===FAM[u.p])continue;
+   const s=u.s;u.s=v.s;v.s=s;break;
+  }
+ }
+ return (kind<0?out:out.filter(t=>t.k===kind)).slice(0,count);
+}
+function morph(a,dilate){
+ const b=new Uint8Array(NN),c=new Uint8Array(NN);
+ for(let i=W+1;i<NN-W-1;i++)b[i]=dilate?a[i]|a[i-1]|a[i+1]:a[i]&a[i-1]&a[i+1];
+ for(let i=W+1;i<NN-W-1;i++)c[i]=dilate?b[i]|b[i-W]|b[i+W]:b[i]&b[i-W]&b[i+W];
+ return c;
+}
+function silhouette(src){
+ const a=new Uint8Array(NN);
+ for(let i=0;i<NN;i++)a[i]=src[i]<242?1:0;
+ const b=morph(morph(a,true),false),ids=new Int32Array(NN);
+ let count=0,lo=0,hi=0;
+ for(let i=0;i<NN;i++)if(b[i]===1){
+   const begin=count;
+   ids[count++]=i;b[i]=2;
+   for(let j=begin;j<count;j++){
+    const q=ids[j];
+    for(let k=q-W;k<=q+W;k+=W)for(let t=k-1;t<=k+1;t++)if(b[t]===1){b[t]=2;ids[count++]=t}
+   }
+   if(count-begin>hi-lo){lo=begin;hi=count}
+ }
+ if(hi-lo<5000)throw Error('Incomplete shape');
+ b.fill(0);for(let i=lo;i<hi;i++)b[ids[i]]=1;
+ return b;
+}
+// Use pixels of the second image only. Match pitch locally before adapting the coverage.
+// Begin with translated overlap. Continue missing patches with nearby matches
+// of the same original texture, never borrowing from the silhouette picture.
+function combine(A,B,t,report){
+ const M=silhouette(A),D=silhouette(B),clean=morph(morph(D,false),false);
+ for(let i=0;i<NN;i++)if(B[i]>241)clean[i]=0;
+ const out=new Uint8Array(NN).fill(255),filled=new Uint8Array(NN);
+ const r=rng(t.p*20001+t.s),known=[],targets=[];
+ let shift=0,most=-1;
+ for(let y=12;y<288;y+=6)for(let x=12;x<288;x+=6)if(M[y*W+x])targets.push(y*W+x);
+ for(let y=-42;y<=42;y+=7)for(let x=-42;x<=42;x+=7){
+   let n=0,z=y*W+x;
+   for(let j=0;j<targets.length;j++){const i=targets[j],u=i%W+x;if(u>=0&&u<W)n+=clean[i+z]||0}
+   if(n>most){most=n;shift=z}
+ }
+ const sx=shift-Math.round(shift/W)*W;
+ let full=0,orig=0;
+ for(let i=0;i<NN;i++){
+  const x=i%W+sx;
+  if(x>=0&&x<W&&clean[i+shift]){filled[i]=1;out[i]=B[i+shift]}
+  if(M[i]){full++;orig+=filled[i]}
+ }
+ const crisp=[2,4,7,9,10,12,15].includes(t.k);
+ const feather=crisp?4:7;
+ // Chebyshev distance to the white exterior, used to ensure whole patches fit.
+ const dis=new Uint16Array(NN);let peak=0;
+ for(let i=0;i<NN;i++)if(clean[i])dis[i]=1+Math.min(dis[i-1],dis[i-301],dis[i-300],dis[i-299]);
+ for(let i=NN-1;i>=0;i--)if(clean[i]){
+  dis[i]=Math.min(dis[i],1+Math.min(dis[i+1],dis[i+301],dis[i+300],dis[i+299]));
+  peak=Math.max(peak,dis[i]);
+ }
+ const R=Math.min(20,Math.max(4,peak-4)),S=R-5>5?R-5:R-1;
+ for(let i=0;i<NN;i++)if(dis[i]>R)known.push(i);
+ if(!known.length)throw Error('No pattern pixels');
+ const todo=[];
+ for(let y=S;y<300+S;y+=2*S+1)for(let x=S;x<300+S;x+=2*S+1){
+  let miss=0;
+  for(let v=-S;v<=S&&y+v<300;v++)for(let u=-S;u<=S&&x+u<300;u++){let i=(y+v)*300+x+u;if(!filled[i]&&(M[i]||(!crisp&&x+u>=30&&x+u<270&&y+v>=30&&y+v<270)))miss++}
+  if(miss)todo.push([x,y]);
+ }
+ const ids=new Int32Array(2500),vals=new Int32Array(2500);
+ while(todo.length){
+  let best=-1,bi=0;
+  for(let k=0;k<todo.length;k++){
+   const [x,y]=todo[k];let n=0;
+   for(let v=-R;v<=R;v+=5)for(let u=-R;u<=R;u+=5)if(x+u>=0&&x+u<300&&filled[(y+v)*300+x+u])n++;
+   if(n>best){best=n;bi=k}
+  }
+  const [x,y]=todo.splice(bi,1)[0],o=y*300+x;
+  let n=0,m=0;
+  for(let v=-R;v<=R;v++)for(let u=-R;u<=R;u++){
+   if(x+u<0||x+u>=300||y+v<0||y+v>=300)continue;
+   const l=v*300+u,i=o+l;
+   if(filled[i]){if(!filled[i+1]||!filled[i-1]||!filled[i+300]||!filled[i-300]||(!((v+u)&1)&&((v-u)&3)===0)){ids[n]=l;vals[n++]=out[i]}}
+   else m++;
+  }
+  if(!m)continue;
+  if(!crisp){
+    // Fill only the vicinity that can be reached by the sampling grid.
+    let needed=false;
+    for(let v=-R;v<=R&&!needed;v++)for(let u=-R;u<=R;u++){
+      if(x+u>=0&&x+u<300&&M[o+v*300+u]){needed=true;break}
+    }
+    if(!needed&&Math.hypot(x-150,y-150)>175)continue;
+  }
+  let match=known[0],loss=Infinity;
+  const step=Math.max(1,Math.floor(n/60));
+  for(let k=0,K=Math.min(2500,known.length);k<K;k++){
+    const id=known[known.length<=2500?k:Math.floor(r()*known.length)];
+    let err=0;
+    for(let a=0;a<n;a+=step){
+     const z=B[id+ids[a]]-vals[a];err+=z*z;if(err>=loss)break;
+    }
+    if(err<loss){loss=err;match=id}
+  }
+  if(n)for(let v=-3;v<=3;v++)for(let u=-3;u<=3;u++){
+    const id=match+300*v+u;if(dis[id]<=R)continue;
+    let err=0;
+    for(let a=0;a<n;a+=step){let z=B[id+ids[a]]-vals[a];err+=z*z;if(err>=loss)break}
+    if(err<loss){loss=err;match=id}
+  }
+  const delta=new Uint8Array((2*R+1)**2),L=2*R+1;
+  for(let v=-R;v<=R;v++)for(let u=-R;u<=R;u++){
+    const j=(v+R)*L+u+R;
+    if(filled[o+v*300+u])delta[j]=1+Math.min(v===-R?30:delta[j-L],u===-R?30:delta[j-1])
+  }
+  for(let v=R;v>=-R;v--)for(let u=R;u>=-R;u--){
+   const j=(v+R)*L+u+R;
+   delta[j]=Math.min(delta[j],1+Math.min(v===R?30:delta[j+L],u===R?30:delta[j+1]));
+   if(x+u<0||x+u>=300||y+v<0||y+v>=300)continue;
+   const i=o+v*300+u;
+   if(filled[i]&&delta[j]<feather){
+    const f=Math.min(1,(R-Math.max(Math.abs(u),Math.abs(v)))/feather)*(1-delta[j]/feather);
+    out[i]=Math.round(out[i]*(1-f)+B[match+v*300+u]*f)
+   }
+   if(!filled[i]){out[i]=B[match+v*300+u];filled[i]=1}
+  }
+ }
+ if(!crisp){
+ // Transport a smooth sampling grid into the source interior. At each scale
+ // the averaged inward offsets give extra room for the outermost points.
+ const dx=new Float32Array(NN),dy=new Float32Array(NN),df=new Float32Array(NN).fill(1e6),ax=new Float32Array(NN),ay=new Float32Array(NN),tmp=new Float32Array(NN);
+ function propagate(i,j,w){
+   if(df[j]+w<df[i]){
+     df[i]=df[j]+w;dx[i]=dx[j]+(j%W-i%W);dy[i]=dy[j]+Math.floor(j/W)-Math.floor(i/W)
+   }
+ }
+ for(let i=0;i<NN;i++){
+  if(clean[i]){df[i]=0;continue}
+  if(i%W)propagate(i,i-1,1);
+  if(i>=300){propagate(i,i-300,1);if(i%W)propagate(i,i-301,1.414);if(i%W!==299)propagate(i,i-299,1.414)}
+ }
+ for(let i=NN-1;i>=0;i--){
+  if(df[i]===0)continue;
+  if(i%W!==299)propagate(i,i+1,1);
+  if(i<NN-300){propagate(i,i+300,1);if(i%W)propagate(i,i+299,1.414);if(i%W!==299)propagate(i,i+301,1.414)}
+ }
+ function smooth(a,b,R){
+  const size=1/(2*R+1);
+  for(let j=0;j<NN;j+=W){
+    let q=a[j]*R;for(let i=0;i<=R;i++)q+=a[j+i];
+    for(let i=0;i<W;i++){
+     tmp[j+i]=q*size;
+     q+=a[j+Math.min(299,i+R+1)]-a[j+Math.max(0,i-R)];
+    }
+  }
+  for(let j=0;j<W;j++){
+    let q=tmp[j]*R;for(let i=0;i<=R;i++)q+=tmp[j+i*W];
+    for(let i=0;i<W;i++){
+     b[j+i*W]=q*size;
+     q+=tmp[j+Math.min(299,i+R+1)*W]-tmp[j+Math.max(0,i-R)*W];
+    }
+  }
+ }
+ function sample(a,x,y){
+  const i=Math.floor(x),j=Math.floor(y),o=i+W*j,u=x-i,v=y-j;
+  return (1-v)*((1-u)*a[o]+u*a[o+1])+v*((1-u)*a[o+300]+u*a[o+301]);
+ }
+ let xx=new Float32Array(NN),yy=new Float32Array(NN),id=new Int32Array(NN),n=0;
+ let sy=Math.round(shift/W);
+ for(let i=0;i<NN;i++)if(M[i]){
+    id[n++]=i;xx[i]=(i%300-150)*.95+150+.8*sx;yy[i]=(Math.floor(i/300)-150)*.95+150+.8*sy;
+ }
+ for(const radius of ([1,3,5,6,8].includes(t.k)?[47,31,21,16,12]:[47,31,21])){
+   smooth(dx,ax,radius);smooth(dy,ay,radius);
+   smooth(ax,ax,radius);smooth(ay,ay,radius);
+   for(let j=0;j<n;j++){
+    const i=id[j],x=Math.max(0,Math.min(298,xx[i])),y=Math.max(0,Math.min(298,yy[i]));
+    xx[i]+=.67*sample(ax,x,y);yy[i]+=.67*sample(ay,x,y);
+   }
+ }
+ const surface=out.slice();
+ for(let j=0;j<n;j++){
+  const i=id[j],x=Math.max(0,Math.min(298,xx[i]-sx)),y=Math.max(0,Math.min(298,yy[i]-sy));
+  let z=sample(surface,x,y);
+  const o=Math.floor(x)+Math.floor(y)*300;
+  if(filled[o]&&filled[o+1]&&filled[o+300]&&filled[o+301])out[i]=Math.min(241,Math.round(z));
+ }
+}
+ for(let i=0;i<NN;i++){
+   if(!M[i]){out[i]=255;continue}
+   if(!filled[i]||out[i]>241)throw Error('Pattern gap');
+   const e=4-M[i-1]-M[i+1]-M[i-300]-M[i+300];
+   if(e)out[i]=Math.min(241,Math.round(out[i]+(255-out[i])*.155*e));
+ }
+ if(report)Object.assign(report,{full,orig,peak});
+ return out;
+}
+</script>
+<script>const paths={
+ help:'<circle cx="12" cy="12" r="9.3"/><path d="M9.45 9a2.65 2.65 0 1 1 4.16 2.3C12.5 12 12 12.35 12 13.5m0 3h.02"/>',
+ info:'<circle cx="12" cy="12" r="9.2"/><path d="M12 11v5m0-9h.01"/>',
+ heart:'<path d="M12 20.7 4 13C-2 6.8 6.15-.75 12 5.7 17.85-.75 26 6.8 20 13Z"/>',
+ tune:'<path d="M3 5h3m4 0h11M3 12h11m4 0h3M3 19h5m4 0h9"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/>',
+ dice:'<rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(12 12 12)"/><path d="M9 7.6h.1m7.2 1.55h.1M12 12h.1m-4.4 3h.1m7.2 1.5h.1" stroke-width="2.6"/>',
+ mix:'<rect x="3" y="3" width="7" height="7" rx="2"/><circle cx="17.4" cy="6.6" r="3.7"/><path d="M6.5 13.5 10.5 21h-8zM17.4 13.1l4.1 4.1-4.1 4.1-4.1-4.1z"/>',
+ chev:'M6 9l6 6 6-6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',close:'M6 6l12 12M18 6 6 18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
+ link:'M10 13.9a4.7 4.7 0 0 0 6.8 0l3.1-3.1a4.8 4.8 0 0 0-6.8-6.8l-1.8 1.8M14 10.1a4.7 4.7 0 0 0-6.8 0l-3.1 3.1a4.8 4.8 0 0 0 6.8 6.8l1.8-1.8',
+ photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.25" cy="8.25" r="1.5"/><path d="m21 14-4.7-4.4L5.2 20.5"/>',
+ down:'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+ shuffle:'M3 6h2c6 0 8.1 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.6-1.5 5-3.4M14 9c1.6-2.1 3-3 5-3h2m-3-3 3 3-3 3',
+ swap:'M3 10a9 9 0 0 1 15-4l2.6 2.6M21 3v6h-6M21 14A9 9 0 0 1 6 18l-2.6-2.6M3 21v-6h6',
+ printer:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zm11-2h.1'
+};
+function icon(name){
+ const p=paths[name];
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p.startsWith('<')?p:'<path d="'+p+'"/>')+'</svg>'
+}
+function decorate(){
+ document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+ for(let i=0;i<27;i++){
+   const t=i/26, q=1-t;
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   path.setAttribute('d','M1 '+(59-23*t)+' C70 '+(46+122*t)+' 72 '+(-41+145*t)+' 149 '+(38+13*t)+' S238 '+(116-180*t)+' 300 '+(46-14*t)+' Q340 '+(-5+143*t)+' 387 '+(39+16*t));
+   path.setAttribute('stroke','currentColor');path.setAttribute('opacity',.28+.56*t);path.setAttribute('stroke-width',1.2);
+   document.getElementById('wave').append(path)
+ }
+}
+
+function raster(data){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=300;
+ const c=canvas.getContext('2d',{alpha:false}),rgba=c.createImageData(300,300);
+ for(let i=0,j=0;i<data.length;i++,j+=4){
+   rgba.data[j]=rgba.data[j+1]=rgba.data[j+2]=data[i];rgba.data[j+3]=255;
+ }
+ c.putImageData(rgba,0,0);
+ return canvas.toDataURL('image/png');
+}
+function bytes(url){const s=atob(url.slice(url.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<a.length;i++)a[i]=s.charCodeAt(i);return a}
+function save(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);
+ a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function pixels(url){const i=new Image();i.src=url;return i.decode().then(()=>i)}
+async function sheetBlob(items,numbers){
+ const n=Math.min(5,items.length),w=312, h=numbers?349:310;
+ const canvas=document.createElement('canvas');canvas.width=w*n+40;canvas.height=Math.ceil(items.length/n)*h+40;
+ const d=canvas.getContext('2d');d.fillStyle='#fff';d.fillRect(0,0,canvas.width,canvas.height);
+ d.font='500 37px Arial, sans-serif';d.textAlign='center';d.fillStyle='#274845';
+ for(let i=0;i<items.length;i++){
+  let x=20+i%n*w,y=20+Math.floor(i/n)*h;
+  d.drawImage(await pixels(items[i].url),x+6,y,300,300);
+  if(numbers)d.fillText(num(i),x+w/2,y+332);
+  if(i%n===0&&i>0){d.strokeStyle='#d3dcd9';d.lineWidth=1.6;d.beginPath();d.moveTo(36,y-3);d.lineTo(canvas.width-36,y-3);d.stroke()}
+ }
+ return new Promise((resolve,reject)=>canvas.toBlob(b=>{canvas.width=0;b?resolve(b):reject(new Error('PNG'))},'image/png'));
+}
+// Standards-compliant ZIP with stored PNG entries. No third-party code or network.
+const crcTable=Uint32Array.from({length:256},(_,i)=>{let v=i;for(let j=0;j<8;j++)v=(v>>>1)^((v&1)?0xedb88320:0);return v>>>0});
+function archive(items){
+ const parts=[],directory=[];let offset=0,centralSize=0;
+ for(let i=0;i<items.length;i++){
+   const data=bytes(items[i].url),name=new TextEncoder().encode('HKIME-'+String(i+1).padStart(items.length>=100?3:2,'0')+'.png');
+   let crc=-1;for(const a of data)crc=(crc>>>8)^crcTable[(crc^a)&255];crc=(crc^-1)>>>0;
+   const h=new Uint8Array(30),x=new DataView(h.buffer);
+   x.setUint32(0,0x04034b50,true);x.setUint16(4,20,true);x.setUint16(12,33,true);x.setUint32(14,crc,true);x.setUint32(18,data.length,true);x.setUint32(22,data.length,true);x.setUint16(26,name.length,true);
+   const c=new Uint8Array(46),y=new DataView(c.buffer);y.setUint32(0,0x02014b50,true);y.setUint16(4,20,true);c.set(h.subarray(4),6);y.setUint32(42,offset,true);
+   parts.push(h,name,data);directory.push(c,name);offset+=h.length+name.length+data.length;centralSize+=c.length+name.length;
+ }
+ const end=new Uint8Array(22),e=new DataView(end.buffer);
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,items.length,true);e.setUint16(10,items.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+ return new Blob([...parts,...directory,end],{type:'application/zip'})
+}
+
+'use strict';
+const $=id=>document.getElementById(id), el=(tag,cl)=>{const node=document.createElement(tag);node.className=cl;return node};
+decorate();
+const randomSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0]%900000000+100000000;
+const num=i=>String(i+1).padStart(2,'0'), key=t=>[t.k,t.s,t.p].join('-');
+const asset=i=>'/'+imagePath(i);
+const pad=i=>String(i+1).padStart(5,'0');
+const valid=t=>t&&Number.isInteger(t.k)&&t.k>=0&&t.k<16&&[t.s,t.p].every(q=>Number.isInteger(q)&&q>=0&&q<20000)&&FAM[t.s]!==FAM[t.p]&&t.k===parseInt(FAM[t.p],16);
+const cache=new Map();
+async function loadPixels(idx){
+ if(cache.has(idx))return cache.get(idx);
+ const promise=(async()=>{
+  for(let n=0;n<3;n++){
+   try{
+    const pic=new Image();pic.src=asset(idx);await pic.decode();
+    if(pic.naturalWidth!==300||pic.naturalHeight!==300)throw Error('Invalid dimensions');
+    const c=document.createElement('canvas');c.width=c.height=300;
+    const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(pic,0,0);
+    const px=ctx.getImageData(0,0,300,300).data,a=new Uint8Array(NN);
+    for(let j=0;j<NN;j++)a[j]=px[4*j];
+    return a;
+   }catch(e){if(n===2)throw e;await new Promise(r=>setTimeout(r,250+n*400))}
+  }
+ })();
+ if(cache.size>=210)cache.delete(cache.keys().next().value);
+ cache.set(idx,promise);
+ try{return await promise}catch(e){cache.delete(idx);throw e}
+}
+async function item(t){
+ const [a,b]=await Promise.all([loadPixels(t.s),loadPixels(t.p)]);
+ return {...t,url:raster(combine(a,b,t))};
+}
+async function makeList(specs,render){
+ const output=[];let pointer=0,failed=false;
+ await Promise.all(Array.from({length:4},async()=>{
+  while(!failed&&pointer<specs.length){
+   const i=pointer++,t=specs[i];
+   try{
+    output[i]=t.url?t:await item(t);
+    if(!failed&&render)render(output[i],i);
+    await frame();
+   }catch(e){failed=true;throw e}
+  }
+ }));
+ return output
+}
+function replacement(specs,idx,seed){
+ const usedS=new Set(specs.map(t=>t.s)),usedP=new Set(specs.map(t=>t.p));
+ return plan(seed,300,specs[idx].k).find(t=>!usedS.has(t.s)&&!usedP.has(t.p));
+}
+
+const storageKey='hkime-remix-d1-saved';
+let favorites=[],persistent=true;
+try{favorites=JSON.parse(localStorage.getItem(storageKey)||'[]').filter(valid).slice(0,100)}catch{persistent=false}
+let selected=-1,current=[],batch=null,busy=false,viewerIndex=0,libraryMode=false,replaced={},timer;
+const saved=t=>favorites.some(x=>key(x)===key(t));
+const saving=()=>{try{localStorage.setItem(storageKey,JSON.stringify(favorites.map(({k,s,p})=>({k,s,p}))));persistent=true}catch{persistent=false;toast('瀏覽器未能儲存收藏，請在關閉分頁前下載。')}};
+function toast(message){
+ const box=$('toast'),parent=[...document.querySelectorAll('dialog[open]')].at(-1)||document.body;
+ if(box.parentNode!==parent)parent.append(box);box.textContent=message;box.hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>box.hidden=true,2800)
+}
+function plainSpec(t){return {k:t.k,s:t.s,p:t.p}}
+function favorite(t){
+ const had=saved(t);
+ if(!had&&favorites.length>=100){toast('收藏已達 100 張，請先移除部分圖形。');return}
+ if(had)favorites=favorites.filter(x=>key(x)!==key(t));else favorites.unshift(plainSpec(t));
+ saving();refreshHearts();
+ if($('savedDialog').open)openShelf();
+}
+function setHeart(btn,t){
+ const active=saved(t);btn.setAttribute('aria-pressed',active);btn.title=active?'取消收藏':'加入收藏';btn.setAttribute('aria-label',btn.title)
+}
+function refreshHearts(){
+ $('savedTotal').textContent=favorites.length;
+ $('grid').querySelectorAll('.heart').forEach((b,j)=>setHeart(b,current[j]));
+ if($('viewer').open&&getView())setHeart($('like'),getView());
+}
+function tile(t,i,shelf=false){
+ const root=el('div','tile'),open=el('button','target'),pic=new Image(),label=el('span','idx'),heart=el('button','heart');
+ pic.src=t.url;pic.alt=FAMILIES[t.k]+'圖形 '+num(i);pic.draggable=false;
+ open.setAttribute('aria-label','放大 '+num(i)+' '+FAMILIES[t.k]);open.append(pic);open.onclick=()=>show(i,shelf);
+ label.textContent=num(i);label.hidden=shelf||!$('numbered').checked;
+ heart.innerHTML=icon('heart');setHeart(heart,t);heart.onclick=()=>favorite(t);root.append(open,label,heart);
+ return root
+}
+let shelfItems=[];
+let shelfTicket=0;
+async function openShelf(){
+ const ticket=++shelfTicket;
+ const known=new Map([...shelfItems,...current].map(t=>[key(t),t]));
+ $('library').disabled=true;
+ try{
+  const list=await makeList(favorites.map(t=>known.get(key(t))||t));
+  if(ticket!==shelfTicket)return;
+  shelfItems=list;
+  $('shelf').replaceChildren(...shelfItems.map((t,i)=>tile(t,i,true)));
+  $('empty').hidden=!!shelfItems.length;$('savedDialog').querySelector('.dialogActions').hidden=!shelfItems.length;
+  if(!$('savedDialog').open)$('savedDialog').showModal()
+ }catch{toast('暫時未能載入收藏，請稍後再試。')}finally{if(ticket===shelfTicket)$('library').disabled=false}
+}
+const viewList=()=>libraryMode?shelfItems:current,getView=()=>viewList()[viewerIndex];
+function show(i,library){
+ libraryMode=library;const list=viewList();
+ if(!list.length){$('viewer').close();return}
+ viewerIndex=(i+list.length)%list.length;
+ const t=getView();
+ $('shapePic').src=asset(t.s);$('patternPic').src=asset(t.p);
+ $('shapeId').textContent=pad(t.s);$('patternId').textContent=pad(t.p);
+ $('viewTitle').textContent=num(viewerIndex)+'　'+FAMILIES[t.k];$('large').src=t.url;$('large').alt=FAMILIES[t.k];
+ $('prev').disabled=$('next').disabled=list.length===1;$('swap').hidden=library;setHeart($('like'),t);
+ if(!$('viewer').open)$('viewer').showModal()
+}
+$('prev').onclick=()=>show(viewerIndex-1,libraryMode);$('next').onclick=()=>show(viewerIndex+1,libraryMode);
+$('viewer').addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();show(viewerIndex+(ev.key==='ArrowRight'?1:-1),libraryMode)}});
+$('like').onclick=()=>{favorite(getView());if(libraryMode)show(viewerIndex,true)};
+$('one').onclick=()=>{const t=getView();save(new Blob([bytes(t.url)],{type:'image/png'}),'HKIME-D-'+pad(t.s)+'-'+pad(t.p)+'.png')};
+$('swap').onclick=async()=>{
+ if(busy)return;
+ const j=viewerIndex,seed=randomSeed(),old=current[j];
+ setBusy(true);$('swap').disabled=true;
+ try{
+  const t=await item(replacement(current,j,seed));
+  replaced[j]=t.s*20000+t.p;current[j]=t;$('grid').children[j].replaceWith(tile(t,j));
+  if($('viewer').open&&!libraryMode&&viewerIndex===j)show(j,false);
+  updateStatus();clearLink()
+ }catch{toast('無法載入新圖，已保留原圖。')}finally{setBusy(false);$('swap').disabled=false}
+};
+$('library').onclick=openShelf;
+$('help').onclick=()=>$('helpDialog').showModal();
+$('seedHelp').onclick=()=>toast('用相同種子、紋理和數量可重現同一批圖。留空就會隨機生成。');
+document.querySelectorAll('dialog').forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close();
+ d.addEventListener('click',e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}});
+});
+const patternUrls=[];
+function choose(k){
+ selected=k;$('textureName').textContent=k<0?'混合紋理':FAMILIES[k];$('swatch').innerHTML=icon('mix');
+ if(k>=0){const img=new Image();img.alt='';img.src=patternUrls[k]??=asset(GROUPS[k][0]);$('swatch').replaceChildren(img)}
+}
+$('texture').onclick=()=>{
+ if(!$('patterns').children.length){
+  ['混合紋理',...FAMILIES].forEach((name,i)=>{
+   const btn=document.createElement('button'),k=i-1;
+   if(i===0)btn.innerHTML=icon('mix');else{const img=new Image();img.alt='';img.src=patternUrls[k]??=asset(GROUPS[k][0]);btn.append(img)}
+   btn.append(name);btn.onclick=()=>{choose(k);$('textureDialog').close()};$('patterns').append(btn)
+  })
+ }
+ [...$('patterns').children].forEach((btn,i)=>btn.setAttribute('aria-pressed',i===selected+1));$('textureDialog').showModal()
+};
+function setQty(n){
+ $('quantity').value=n;$('minus').disabled=n<=5;$('plus').disabled=n>=100;
+ $('presets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===n))
+}
+$('quantity').oninput=()=>{const n=Number($('quantity').value);if(n>=5&&n<=100&&n%5===0)setQty(n);else{$('minus').disabled=$('plus').disabled=false;for(const b of $('presets').children)b.setAttribute('aria-pressed','false')}};
+$('minus').onclick=()=>setQty(Math.min(100,Math.max(5,Math.ceil(Number($('quantity').value)/5)*5-5)));
+$('plus').onclick=()=>setQty(Math.min(100,Math.max(5,Math.floor(Number($('quantity').value)/5)*5+5)));
+for(const b of $('presets').children)b.onclick=()=>setQty(+b.textContent);
+$('dice').onclick=()=>{$('seed').value=randomSeed()};
+$('numbered').onchange=()=>{$('grid').querySelectorAll('.idx').forEach(c=>c.hidden=!$('numbered').checked);clearLink()};
+function updateStatus(){
+ const b=document.createElement('button');b.textContent=batch.seed;b.title='填入此種子';b.onclick=()=>{$('seed').value=batch.seed;toast('已填入這一批的種子')};
+ $('status').replaceChildren('種子 ',b,'　'+((batch.start||0)+1)+'–'+((batch.start||0)+batch.count)+'　'+(batch.kind<0?'混合紋理':FAMILIES[batch.kind])+(Object.keys(replaced).length?' · 已換圖':''));
+}
+function setBusy(flag){
+ busy=flag;$('grid').classList.toggle('busy',flag);$('grid').inert=flag;
+ $('grid').setAttribute('aria-busy',flag);for(const id of ['generate','share','sheet','archive','print','resetPreview','more'])$(id).disabled=flag;
+ if(!flag){
+  const remain=batch?(batch.kind<0?20000:1250)-(batch.start||0)-batch.count:0;
+  $('more').disabled=remain<=0;
+  $('more').textContent=remain>0?'下一批 · '+Math.min(batch.count,remain)+' 張':'本輪已完成';
+  for(const id of ['share','sheet','archive','print'])$(id).disabled=!current.length;
+ }
+}
+const frame=()=>new Promise(resolve=>setTimeout(resolve,0));
+async function generate(opts,changes={}){
+ if(busy)return;setBusy(true);
+ const start=opts.start||0,specs=plan(opts.seed,start+opts.count,opts.kind).slice(start);
+ const initial=!current.length;
+ if(initial)$('grid').replaceChildren(...specs.map(()=>el('div','tile')));
+ $('status').textContent='正在載入原圖…';$('count').textContent=opts.count+' 張';
+ try{
+   for(const [j,code]of Object.entries(changes)){
+    const s=Math.floor(code/20000),p=code%20000,k=specs[j].k;
+    if(!valid({s,p,k}))throw Error('Invalid combination');
+    specs[j]={s,p,k}
+   }
+   if(new Set(specs.map(t=>t.s)).size!==specs.length||new Set(specs.map(t=>t.p)).size!==specs.length)throw Error('Duplicate');
+   let completed=0;
+   const made=await makeList(specs,(t,i)=>{
+    if(initial)$('grid').children[i].replaceWith(tile(t,i));
+    $('status').textContent='正在重組 '+(++completed)+' / '+opts.count;
+   });
+   current=made;batch=opts;replaced=changes;
+   $('grid').replaceChildren(...current.map((t,i)=>tile(t,i)));updateStatus()
+ }catch(e){
+  $('status').textContent='未能載入原圖，請檢查連線後重試。';$('count').textContent=current.length+' 張';
+  $('grid').replaceChildren(...current.map((t,i)=>tile(t,i)));console.error(e)
+ }finally{setBusy(false)}
+}
+function resetPreview(){
+ if(busy)return;clearLink();$('seed').value='';$('numbered').checked=true;choose(-1);setQty(25);generate({seed:2412262,kind:-1,count:25})
+}
+$('resetPreview').onclick=resetPreview;
+$('more').onclick=()=>{
+ if(busy||!batch)return;
+ const start=(batch.start||0)+batch.count,remain=(batch.kind<0?20000:1250)-start;
+ if(!remain)return;
+ const count=Math.min(batch.count,remain);
+ clearLink();choose(batch.kind);setQty(count);generate({...batch,count,start});
+};
+function clearLink(){if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+function run(){
+ if(busy)return;
+ const n=Number($('quantity').value),value=$('seed').value.trim();
+ if(n<5||n>100||n%5!==0){toast('請輸入 5 至 100 之間的 5 的倍數。');$('quantity').focus();return}
+ if(value&&!/^\d{1,9}$/.test(value)){toast('請輸入最多 9 位數字，或留空自動產生。');$('seed').focus();return}
+ clearLink();generate({kind:selected,count:n,seed:value===''?randomSeed():Number(value)})
+}
+$('generate').onclick=run;
+for(const id of ['seed','quantity'])$(id).onkeydown=e=>{if(e.key==='Enter')run()};
+function shareLink(){
+ const q=new URLSearchParams({v:'d1',a:String(batch.start||0),s:String(batch.seed),n:String(batch.count),k:String(batch.kind),b:$('numbered').checked?'1':'0'});
+ for(const [j,s]of Object.entries(replaced))q.set('r'+j,String(s));
+ const url=new URL(location.href);url.hash=q.toString();return url.href
+}
+$('share').onclick=async()=>{
+ const url=shareLink();
+ if(location.protocol==='file:'){toast('本機版請分享種子和設定。網上版可直接複製連結。');return}
+ try{await navigator.clipboard.writeText(url);toast('已複製這組圖的連結')}catch{window.prompt('複製這組圖的連結',url)}
+};
+function restore(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ const seed=Number(q.get('s')),count=Number(q.get('n')),kind=Number(q.get('k')),changes={};
+ const bound=(v,a,b)=>Number.isInteger(v)&&a<=v&&v<=b;
+ if(q.get('v')==='d1'&&bound(+q.get('a'),0,(kind<0?20000:1250)-count)&&q.has('k')&&q.has('s')&&bound(seed,0,999999999)&&bound(count,5,100)&&count%5===0&&bound(kind,-1,15)){
+  for(let i=0;i<count;i++)if(q.has('r'+i)&&bound(+q.get('r'+i),0,999999999))changes[i]=+q.get('r'+i);
+  $('numbered').checked=q.get('b')!=='0';choose(kind);setQty(count);generate({seed,count,kind,start:+q.get('a')},changes)
+ }else{resetPreview()}
+}
+function download(button,zip,library){
+ const list=library?shelfItems:current;
+ if(!list.length||button.disabled)return;
+ const filename='HKIME-D-'+(library?'saved':batch.seed+'-'+((batch.start||0)+1));
+ button.disabled=true;
+ (async()=>{try{
+   if(zip)save(archive(list),filename+'.zip');
+   else save(await sheetBlob(list,$('numbered').checked),filename+'.png');
+   toast('已啟動下載')
+  }catch(e){toast('下載未能開始，請減少張數後再試。');console.error(e)}finally{button.disabled=false}
+ })()
+}
+for(const [id,z,lib] of [['sheet',false,false],['archive',true,false],['savedZip',true,true],['savedSheet',false,true]])$(id).onclick=()=>download($(id),z,lib);
+window.addEventListener('beforeprint',()=>{
+ const paper=$('paper');paper.replaceChildren();
+ current.forEach((t,j)=>{
+  if(j%30===0)paper.append(document.createElement('section'));
+  const f=document.createElement('figure'),img=new Image();img.src=t.url;f.append(img);if($('numbered').checked)f.append(num(j));paper.lastChild.append(f)
+ })
+});
+window.addEventListener('afterprint',()=>$('paper').replaceChildren());
+$('print').onclick=()=>window.print();
+refreshHearts();restore();
+window.addEventListener('hashchange',()=>{if(!busy)restore()});
+</script>
+</body></html>
